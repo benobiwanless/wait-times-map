@@ -184,4 +184,47 @@
             transform: scale(1.25);
             z-index: 99999 !important;
         }
-        .pin
+        .pin-green { background-color: var(--green); }
+        .pin-yellow { background-color: var(--yellow); }
+        .pin-red { background-color: var(--red); color: #fff; }
+        .pin-gray { background-color: #555; color: #bbb; border-color: #333; }
+
+        .leaflet-popup-content-wrapper {
+            background: #111 !important;
+            color: #fff !important;
+            border: 1px solid #333;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+        .leaflet-popup-tip { background: #111 !important; border: 1px solid #333; }
+        .popup-title { font-weight: bold; border-bottom: 1px solid #222; padding-bottom: 4px; margin-bottom: 4px; color: var(--primary); }
+        .popup-wait { font-weight: bold; font-size: 14px; margin-top: 4px; }
+
+        @media (max-width: 480px) {
+            body { padding-top: 85px; }
+            #map { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="select-container">
+            <select id="parkSelect" onchange="switchPark(this.value)">
+                <optgroup label="Disney World">
+                    <option value="mk" selected>Magic Kingdom</option>
+                    <option value="epcot">EPCOT</option>
+                    <option value="hs">Hollywood Studios</option>
+                    <option value="ak">Animal Kingdom</option>
+                </optgroup>
+                <optgroup label="Universal Orlando">
+                    <option value="usf">Universal Studios Florida</option>
+                    <option value="ioa">Islands of Adventure</option>
+                    <option value="epic">Epic Universe</option>
+                </optgroup>
+                <optgroup label="Aggregated Regions">
+                    <option value="all">All Orlando Parks Map</option>
+                </optgroup>
+            </select>
+        </div>
+    </header>
